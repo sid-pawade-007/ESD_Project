@@ -1,0 +1,13 @@
+<section class="page" id="oauth">
+  <p class="eyebrow">06 · Authentication and security</p>
+  <h1>Google OAuth and OpenID Connect</h1>
+  <p class="lead">The application delegates sign-in to Google and establishes its own ERP session only after the employee register confirms the identity.</p>
+  <figure style="max-width:163mm;margin-inline:auto">
+    <!-- diagram:oauth-sequence.svg -->
+    <figcaption><strong>Figure 17.</strong> Authorization-code flow, adapted from the verified sequence in <code>docs/architecture.md</code>. Vite forwards browser endpoints. Spring Boot exchanges the code directly with Google.</figcaption>
+  </figure>
+  <h2>Identity and role assignment</h2>
+  <p><code>SecurityConfig.configureGoogle</code> initiates sign-in at <code>/oauth2/authorization/google</code> with scopes <code>openid</code> and <code>email</code>. State, nonce and PKCE bind the browser and server exchange to the initiated login. Google returns a short-lived authorization code to the registered callback. For the React deployment shown here, the callback is <code>http://localhost:5173/login/oauth2/code/google</code>.</p>
+  <p>Spring Security exchanges the code and validates the OIDC ID token. <code>GoogleOidcUserService.resolveIdentity</code> requires <code>email_verified</code>, accepts Gmail or a Google Workspace identity with a hosted domain claim, then normalizes the email and calls <code>EmployeeRepository.findByEmailIgnoreCase</code>. After a match, <code>ERP_ADMIN_EMAILS</code> determines whether the principal receives ADMIN. All other matched accounts receive USER. An invalid or unregistered identity is rejected through <code>/login?error</code>.</p>
+  <div class="note compact"><strong>OAuth configuration.</strong> The Client ID identifies the application. The Client Secret authenticates the backend during token exchange. Both come from environment variables. On success Spring rotates the session ID and redirects to <code>/admin</code> or <code>/employee</code>.</div>
+</section>

@@ -1,0 +1,23 @@
+<section class="page" id="technologies">
+  <p class="eyebrow">02 · Technologies</p>
+  <h1>Technology stack</h1>
+  <p class="lead">Versions come from the Maven POM, packaged dependencies, frontend lockfile and verified test environment.</p>
+  <table class="compact">
+    <caption><strong>Table 1.</strong> Selected technologies and their roles.</caption>
+    <thead><tr><th>Technology</th><th>Verified version</th><th>Use in this project</th></tr></thead>
+    <tbody>
+      <tr><th>Java and Spring Boot</th><td>Java 21 · Boot 4.0.10</td><td>Java records and services define the backend, and Boot starts the embedded web application.</td></tr>
+      <tr><th>Spring MVC and Security</th><td>Boot managed · Security 7.0.9</td><td>Request binding, validation and exception responses. OAuth2 client, role checks and protected sessions.</td></tr>
+      <tr><th>Spring Data JPA and Hibernate</th><td>4.0.9 · 7.2.25.Final</td><td>Query and entity mapping for the three tables, with validation of the existing schema at startup.</td></tr>
+      <tr><th>MySQL and JDBC</th><td>MySQL 8.4.13 · Connector/J 26.10.0</td><td>InnoDB relations and exact decimal payment data. HikariCP reuses JDBC connections.</td></tr>
+      <tr><th>Maven Wrapper</th><td>Maven 3.9.12</td><td>Reproducible compile, test and runnable JAR build.</td></tr>
+      <tr><th>React and React Router</th><td>React 19.3.1 · Router 7.18.7</td><td>JavaScript and JSX components render role-specific routes. CSS supports narrow and wide viewports.</td></tr>
+      <tr><th>Vite, Node.js and Axios</th><td>Vite 8.4.1 · Node 24.22.3 in verification · Axios 1.22.0</td><td>Frontend bundling, same-origin development and preview proxy, and browser HTTP and Blob requests.</td></tr>
+      <tr><th>Google OAuth 2.0 and OpenID Connect</th><td>Authorization-code flow · OIDC</td><td>Server-side code exchange and verified identity from a Google ID token.</td></tr>
+      <tr><th>Apache PDFBox</th><td>3.0.8</td><td>Generates A4 salary slips with embedded Noto fonts and exact formatted totals.</td></tr>
+      <tr><th>Backend tests</th><td>JUnit Jupiter 5.14.2 · H2 2.4.240</td><td>JUnit and Mockito cover service and identity logic. Spring MockMvc exercises REST and security with isolated fixtures.</td></tr>
+      <tr><th>Frontend tests</th><td>Vitest 5.1.2 · Testing Library 16.3.3</td><td>Exercises React, routing, Axios integration behavior and user interaction with test data.</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Version sources: <code>backend/pom.xml</code>, the Maven Wrapper properties, packaged <code>BOOT-INF/lib</code>, <code>frontend/package-lock.json</code>, and the verified Java and Node toolchain.</p>
+</section>

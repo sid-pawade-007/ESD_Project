@@ -1,0 +1,16 @@
+<section class="page" id="conclusion">
+  <p class="eyebrow">12 · Limitations, future scope and conclusion</p>
+  <h1>What the project delivers</h1>
+  <h2>Current limitations</h2>
+  <ul>
+    <li>Totals represent recorded disbursements. The schema has no contractual payroll structures, deduction rules or payment workflow.</li>
+    <li>The application covers only the assigned salary-history use case and read-only administrator support. The directory and history return lists without server pagination.</li>
+    <li>Live Google sign-in requires a configured OAuth web client, matching callback URI and registered employee email. The checked-in template supplies configuration names and placeholders.</li>
+    <li>The PDF uses an embedded Noto font set covering Latin and selected Indic scripts. Other unsupported characters may appear as a question mark.</li>
+  </ul>
+  <h2>Possible future extensions</h2>
+  <p>A larger deployment could introduce paginated reads, additional font coverage and explicit role refresh policy. A separate payroll use case could define approved contractual salary and deduction models. Those extensions would need requirements, data model changes, and their own authorization and testing.</p>
+  <h2>Conclusion</h2>
+  <p>The project implements employee sign-in, salary summaries, filterable disbursement history and downloadable monthly statements. It connects the React portal to Spring Boot and MySQL, uses the verified Google identity to resolve an employee, and enforces role permissions and employee ownership on the server. The supporting administrator workspace demonstrates access to selected records without enabling data modification.</p>
+  <p>The implementation combined precise financial data types, consistent HTTP contracts and verifiable exception handling. The development process also showed how frontend behavior, server authorization, database constraints and document generation can be tested independently and then assembled in an end-to-end flow.</p>
+</section>

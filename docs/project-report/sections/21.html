@@ -1,0 +1,15 @@
+<section class="page" id="security">
+  <p class="eyebrow">06 · Authentication and security continued</p>
+  <h1>Authorization and data protection</h1>
+  <p class="lead">Google authentication establishes identity. The ERP independently decides which salary resources that identity may access.</p>
+  <h2>Server-side roles and ownership</h2>
+  <p><code>SecurityConfig.securityFilterChain</code> permits <code>/api/auth/me</code> and logout to either recognized role. It requires USER for <code>/api/employee/**</code> and ADMIN for <code>/api/admin/**</code>. An authenticated principal is an <code>ErpPrincipal</code> with a server-assigned authority and matched employee ID.</p>
+  <p>USER controllers derive the target from <code>ErpPrincipal.employeeId()</code>, including for monthly PDF generation. The employee endpoints have no target employee ID parameter. Administrator endpoints accept an ID in the path after the ADMIN check. Repository queries are scoped to the resolved employee. These restrictions prevent an insecure direct object reference and a role escalation through modified client input.</p>
+  <p>React’s role-aware navigation controls what the interface presents. The server still checks direct requests to each protected endpoint, so a changed URL or frontend state cannot substitute for backend authorization.</p>
+  <h2>Sessions, cookies and logout</h2>
+  <p>The server stores authentication state and rotates the session ID at sign-in. Cookie tracking is enabled with <code>HttpOnly</code> and <code>SameSite=Lax</code>. <code>Secure</code> defaults to true and is configured to false only for the local HTTP demo. The configured inactivity timeout is 30 minutes. An expired session receives <code>401</code> on a protected request.</p>
+  <p><code>AuthController.currentSession</code> provides the CSRF header name and the corresponding value. The frontend sends them on <code>POST /api/auth/logout</code>. The security chain verifies CSRF, invalidates the session, deletes the session cookie and returns <code>204</code>. The Vite proxy keeps development and preview requests on one browser origin. The backend does not grant arbitrary cross-origin access.</p>
+  <h2>Least privilege and private configuration</h2>
+  <p>Google credentials, <code>ERP_ADMIN_EMAILS</code> and the database password are supplied through backend environment settings. A tracked <code>.env.example</code> supplies variable names and safe defaults. The private <code>.env</code> is ignored. The runtime MySQL user receives table-level SELECT grants on just the three application tables. Provisioning is separate from those runtime reads.</p>
+  <div class="note compact"><strong>Security verification.</strong> Automated and isolated checks cover role denial, employee ownership, missing or expired sessions, unauthorized slips, unexpected origins and CSRF-protected logout. The evidence section identifies the separate live checks that remain pending.</div>
+</section>

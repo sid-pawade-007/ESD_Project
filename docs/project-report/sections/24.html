@@ -1,0 +1,19 @@
+<section class="page" id="challenges">
+  <p class="eyebrow">11 · Development challenges</p>
+  <h1>Challenges and resolutions</h1>
+  <dl class="explain">
+    <dt>MySQL connectivity and provisioning</dt>
+    <dd>The environment review found an inactive service and an absent socket. The provisioning workflow distinguishes checking the running server from creating the initial schema. It applies the three SQL stages, checks metadata and verifies the restricted TCP account. The installed backend subsequently started with HikariCP and Hibernate validation.</dd>
+    <dt>MySQL password policy</dt>
+    <dd>The setup prompts privately for a password and preserves the MySQL policy. The troubleshooting guide gives the recovery for error 1819, which is to choose a password satisfying the policy and retry an eligible setup. The runtime account keeps its table-level SELECT grants.</dd>
+    <dt>OAuth callback and frontend–backend integration</dt>
+    <dd>The React callback uses <code>http://localhost:5173/login/oauth2/code/google</code>. Vite forwards it to Spring on port 8080. Matching the registered scheme, host, port and path avoids a redirect URI mismatch. Isolated dev and preview checks confirmed forwarding, and the user later confirmed both live role logins.</dd>
+    <dt>Sessions, authorization and ownership</dt>
+    <dd>Same-origin requests use the server session cookie. React loads the server role and sends the supplied CSRF header for logout. Direct HTTP tests verified backend role boundaries and employee scoping, independent of the visible route.</dd>
+    <dt>Monetary accuracy and PDF readability</dt>
+    <dd>SQL DECIMAL and Java BigDecimal preserve the exact sums. The PDF uses Indian grouping, readable dates and embedded Noto fonts. Multi-page tests check wrapping, page boundaries, repeated headings and supported Indic text.</dd>
+    <dt>Unpaid months and transport errors</dt>
+    <dd>The overview now starts at the latest paid period, and an unavailable slip explains its empty state. The final audit reproduced an error-response negotiation issue when the client accepted only PDF. Declaring the JSON error type restored the expected 400 or 404. The audit also prevented late browser downloads when their view unmounts.</dd>
+  </dl>
+  <p class="source">Development evidence: <code>PROGRESS.md</code>, <code>docs/troubleshooting.md</code> and <code>docs/final-audit.md</code>.</p>
+</section>

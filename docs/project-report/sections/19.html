@@ -1,0 +1,20 @@
+<section class="page" id="business">
+  <p class="eyebrow">08 · Business logic</p>
+  <h1>Periods, totals and salary slips</h1>
+  <p class="lead">The application reports recorded salary disbursements. Each payment has its own date, amount and row ID, including payments made on the same day.</p>
+  <div class="compact">
+  <h2>Monthly and annual calculations</h2>
+  <p><code>SalaryReadService.getSummary</code> validates the requested period through <code>SalaryPeriod</code>. The first and last day of the selected calendar month bound the monthly query. A year-only period bounds the annual query from 1 January through 31 December. Both ranges are inclusive and scoped to the same employee.</p>
+  <p><code>SalaryDisbursementRepository.summarize</code> counts affected rows and sums <code>amount</code> with exact decimal arithmetic. The service formats money as a two-decimal string. A null SQL sum becomes <code>"0.00"</code>. An unpaid month therefore yields zero monthly payments and a zero monthly amount, while the annual total can still include paid months.</p>
+  <div class="note">
+    <h3>Verified November 2026 example · EMP001</h3>
+    <p>Regular disbursement INR 50,000.00 + supplemental disbursement INR 1,250.75 = <strong>INR 51,250.75</strong>. The two rows both use 27 November 2026. In the synthetic dataset, the 2026 annual total is INR 149,750.75, including January and October.</p>
+  </div>
+  <h2>History and latest payment</h2>
+  <p><code>getHistory</code> reads all employee history if the year is absent, otherwise it applies the computed range. The query sorts by payment date and then row ID, both in the selected direction. Descending is the default. The latest summary payment is selected separately using descending date and ID across all periods. It is <code>null</code> when the employee has no payments.</p>
+  <p>The overview initially selects the latest paid month when one exists. The history table displays the returned transactions individually and calculates its displayed filtered total using integer paise with JavaScript <code>BigInt</code>.</p>
+  <h2>Printable slips</h2>
+  <p><code>SalarySlipService.generate</code> loads the selected month’s rows oldest first, reads the authorized employee profile and sums line amounts with <code>BigDecimal</code>. PDFBox renders an A4 document with the employee details, month, itemized rows and total. Dates use day–month–year text and money uses Indian grouping. Long slips repeat the table headings on continuation pages.</p>
+  <p>When the period has no payment rows, the UI can disable the download and the API independently returns <code>404</code>. These totals describe actual payments. The schema supports neither periodic contractual rates nor a deduction or payroll calculation pipeline.</p>
+  </div>
+</section>

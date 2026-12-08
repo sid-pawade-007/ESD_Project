@@ -1,0 +1,114 @@
+:root {
+  --ink: #172c3c;
+  --text: #21394a;
+  --muted: #4b6272;
+  --navy: #17354b;
+  --teal: #226b61;
+  --line: #c3d0d8;
+  --surface: #f4f7fa;
+  --tint: #edf5f3;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: white;
+  font: 11pt/1.42 'IBM Plex Sans', 'Noto Sans', sans-serif;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  min-height: 296.8mm;
+  padding: 17mm 16mm 23mm;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+.page::before, .page::after { position: absolute; left: 16mm; right: 16mm; font-size: 8.7pt; color: var(--muted); }
+.page::before { top: 8mm; content: 'CSE513B · Academic ERP'; }
+.page::after {
+  bottom: 8mm;
+  padding-top: 2mm;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  content: 'MT2026097  /  Project report      ' attr(data-page) ' / ' attr(data-total);
+  white-space: pre;
+}
+@media screen {
+  body { background: #e3eaef; }
+  .page { margin: 12px auto; background: white; }
+}
+.eyebrow { margin: 0 0 2.5mm; color: var(--teal); font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+h1, h2, h3 { color: var(--ink); line-height: 1.15; font-weight: 650; }
+h1 { font-size: 26pt; letter-spacing: -.018em; margin: 0 0 5mm; }
+h2 { font-size: 14.5pt; margin: 5mm 0 2.5mm; }
+h3 { font-size: 11.7pt; margin: 3mm 0 1.5mm; }
+p { margin: 0 0 3.4mm; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0 0 4mm; padding-left: 5.5mm; }
+li { margin: 1.45mm 0; }
+a { color: var(--teal); text-underline-offset: .1em; overflow-wrap: anywhere; }
+code, pre { color: #173e51; font-family: 'IBM Plex Mono', monospace; }
+code { font-size: .86em; overflow-wrap: anywhere; }
+pre {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 8.75pt;
+  line-height: 1.33;
+  margin: 0 0 4mm;
+  padding: 3mm;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+blockquote, .note { margin: 4mm 0; padding: 3.3mm 4mm; background: var(--tint); border-left: 2px solid var(--teal); }
+blockquote { font-size: 12pt; }
+.lead { font-size: 13pt; color: var(--muted); margin-bottom: 5mm; }
+.source, .small { font-size: 9pt; line-height: 1.3; color: var(--muted); }
+.compact { font-size: 10pt; line-height: 1.36; }
+.explain dt { font-weight: 650; color: var(--ink); margin: 0 0 1mm; }
+.explain dd { margin: 0 0 4mm; }
+.cover { padding-top: 42mm; }
+.cover h1 { margin: 4mm 0 7mm; font-size: 42pt; line-height: 1.04; }
+.cover h1 span { display: block; margin-top: 5mm; color: var(--teal); font-size: 32pt; }
+.cover .lead { font-size: 18pt; }
+.cover-accent { margin: 13mm 0 8mm; width: 33mm; height: 2mm; background: var(--teal); }
+.cover-meta { display: grid; grid-template-columns: 40mm 1fr; gap: 2.6mm 3mm; padding: 6mm; background: var(--surface); margin: 13mm 0 6mm; }
+.cover-meta dt { color: var(--muted); }
+.cover-meta dd { margin: 0; font-weight: 650; }
+.draft-notice { font-size: 10pt; color: #6a4416; background: #f9f1e5; border-left: 2px solid #955d18; padding: 3mm 4mm; }
+.toc { padding: 0; list-style: none; margin-bottom: 6mm; }
+.toc li { margin: 0; border-bottom: 1px solid var(--line); }
+.toc a, .toc .entry { display: flex; justify-content: space-between; gap: 5mm; padding: 2.2mm 0; text-decoration: none; color: var(--ink); }
+.toc .secondary { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 10pt; line-height: 1.32; }
+caption, figcaption { text-align: left; font-size: 9.6pt; line-height: 1.3; color: var(--muted); }
+caption { margin: 0 0 2mm; }
+caption strong, figcaption strong { color: var(--ink); }
+td, th { padding: 2mm 2.3mm; vertical-align: top; text-align: left; border-bottom: 1px solid #d9e3e9; }
+th { font-weight: 650; }
+thead { background: var(--navy); color: white; }
+thead th { color: white; }
+tbody tr:nth-child(even) { background: var(--surface); }
+.results th:first-child { width: 23%; }
+.results td:last-child { white-space: nowrap; }
+.test-page .results { font-size: 9.65pt; line-height: 1.28; }
+.test-page .results th, .test-page .results td { padding-top: 1.5mm; padding-bottom: 1.5mm; }
+.mapping code { white-space: normal; }
+figure { margin: 3.5mm 0 4mm; }
+figure svg { display: block; max-height: 139mm; width: 100%; height: auto; margin: 0 auto 2mm; }
+figure.evidence { margin: 3mm 0 4mm; }
+.evidence img { display: block; height: auto; max-width: 100%; margin: 0 auto 1.7mm; border: 1px solid var(--line); }
+.figure-stack .evidence img { max-height: 86mm; }
+.figure-single .evidence img { max-height: 151mm; }
+.figure-single.slip .evidence img { max-height: 158mm; }
+.figure-single.response .evidence img { max-height: 127mm; }
+.figure-stack .evidence img.login-detail { width: 100%; height: 73mm; object-fit: cover; object-position: center; }
+.figure-single.slip .evidence img.slip-detail { width: 91%; height: 121mm; object-fit: cover; object-position: center top; }
+.capture-note { display: block; margin-top: .65mm; font-size: 8.5pt; color: var(--muted); }
+.pending { display: grid; place-items: center; min-height: 42mm; padding: 5mm; text-align: center; background: var(--surface); border: 1px dashed #859bab; color: var(--muted); }
+.contract-samples { margin: 0; font-size: 10pt; }
+.contract-samples dt { font-weight: 650; margin: 2mm 0 1mm; }
+.contract-samples dd { margin: 0 0 2.1mm; }
+.contract-samples pre { margin-bottom: 2mm; padding: 2mm 2.6mm; }

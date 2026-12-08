@@ -1,0 +1,48 @@
+<svg id="relational-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 199" role="img" aria-labelledby="relational-title relational-desc">
+  <title id="relational-title">Relational schema for Academic ERP salary history</title>
+  <desc id="relational-desc">Two arrows point from the employee department foreign key to the department primary key, and from the salary employee foreign key to the employee primary key.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path fill="#27746b" d="M0 0l10 5-10 5z"/>
+    </marker>
+  </defs>
+  <style>
+    #relational-diagram .box { fill:#f7f9fb; stroke:#a3b3c1; }
+    #relational-diagram .head { fill:#17354b; }
+    #relational-diagram .keyrow { fill:#e3f1ed; }
+    #relational-diagram .name { font:700 15px 'IBM Plex Sans',sans-serif; fill:white; }
+    #relational-diagram .col { font:13px 'IBM Plex Mono',monospace; fill:#142b3b; }
+    #relational-diagram .key { font-weight:700; fill:#31556c; }
+    #relational-diagram .link { stroke:#27746b; stroke-width:1.7; fill:none; marker-end:url(#arrow); }
+  </style>
+  <rect class="box" x="3" y="7" width="184" height="92" rx="4"/>
+  <rect class="head" x="3" y="7" width="184" height="26" rx="4"/>
+  <rect class="keyrow" x="4" y="34" width="182" height="20"/>
+  <text class="name" x="15" y="25">Departments</text>
+  <text class="col" x="15" y="49"><tspan class="key">PK</tspan> department_id
+    <tspan x="15" dy="19">name</tspan><tspan x="15" dy="19">capacity</tspan>
+  </text>
+
+  <rect class="box" x="238" y="7" width="197" height="169" rx="4"/>
+  <rect class="head" x="238" y="7" width="197" height="26" rx="4"/>
+  <rect class="keyrow" x="239" y="34" width="195" height="20"/>
+  <rect class="keyrow" x="239" y="149" width="195" height="21"/>
+  <text class="name" x="250" y="25">Employees</text>
+  <text class="col" x="250" y="49"><tspan class="key">PK</tspan> employee_id
+    <tspan x="250" dy="19">first_name</tspan><tspan x="250" dy="19">last_name</tspan>
+    <tspan x="250" dy="19"><tspan class="key">UK</tspan> email</tspan><tspan x="250" dy="19">title</tspan>
+    <tspan x="250" dy="19">photograph_path</tspan><tspan x="250" dy="19"><tspan class="key">FK</tspan> department</tspan>
+  </text>
+
+  <rect class="box" x="487" y="7" width="190" height="131" rx="4"/>
+  <rect class="head" x="487" y="7" width="190" height="26" rx="4"/>
+  <rect class="keyrow" x="488" y="34" width="188" height="39"/>
+  <text class="name" x="499" y="25">Employee_Salary</text>
+  <text class="col" x="499" y="49"><tspan class="key">PK</tspan> id
+    <tspan x="499" dy="19"><tspan class="key">FK</tspan> employee_id</tspan><tspan x="499" dy="19">payment_date</tspan>
+    <tspan x="499" dy="19">amount</tspan><tspan x="499" dy="19">description</tspan>
+  </text>
+  <path class="link" d="M238 160H213V44H187"/>
+  <path class="link" d="M487 63H461V44H435"/>
+  <text class="col" x="3" y="192">PK primary key   FK foreign key   UK unique key</text>
+</svg>

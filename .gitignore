@@ -1,0 +1,26 @@
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+client_secret*.json
+
+# Build and test output
+/backend/target/
+/frontend/node_modules/
+/frontend/dist/
+/frontend/coverage/
+/MT2026097_ESD_Project.zip
+/submission/
+*.log
+
+# Local editor and workspace files
+.idea/
+.vscode/
+*.iml
+/.agents/
+/.codex/
+/.aws/

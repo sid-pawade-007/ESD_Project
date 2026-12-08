@@ -1,0 +1,301 @@
+{
+  "provenance": "HTTP responses recorded from the unchanged application source running in embedded Tomcat with an isolated H2 database seeded from insert_academic_erp.sql. Local Vite preview serves the current React production bundle. Servlet sessions use synthetic role-specific principals. A Google account was not authenticated for these captures.",
+  "responses": {
+    "profile": {
+      "method": "GET",
+      "path": "/api/employee/profile",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": {
+        "employeeId": "EMP001",
+        "firstName": "Asha",
+        "lastName": "Sample",
+        "departmentId": 1,
+        "departmentName": "Academic Services",
+        "title": "Academic Coordinator",
+        "email": "asha.employee@example.com"
+      }
+    },
+    "summary": {
+      "method": "GET",
+      "path": "/api/employee/salary/summary?year=2026&month=11",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": {
+        "year": 2026,
+        "month": 11,
+        "monthCount": 2,
+        "monthTotal": "51250.75",
+        "yearTotal": "149750.75",
+        "latestPayment": {
+          "id": 5,
+          "paymentDate": "2026-11-27",
+          "amount": "1250.75",
+          "description": "Supplemental disbursement"
+        }
+      }
+    },
+    "history": {
+      "method": "GET",
+      "path": "/api/employee/salary/history?year=2026&month=11&sort=asc",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": [
+        {
+          "id": 4,
+          "paymentDate": "2026-11-27",
+          "amount": "50000.00",
+          "description": "November disbursement"
+        },
+        {
+          "id": 5,
+          "paymentDate": "2026-11-27",
+          "amount": "1250.75",
+          "description": "Supplemental disbursement"
+        }
+      ]
+    },
+    "slip": {
+      "method": "GET",
+      "path": "/api/employee/salary/slip?year=2026&month=11",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/pdf",
+      "filename": "Salary_Slip_EMP001_2026_11.pdf"
+    },
+    "directory": {
+      "method": "GET",
+      "path": "/api/admin/employees?departmentId=1&q=Asha",
+      "role": "ADMIN",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": [
+        {
+          "employeeId": "EMP001",
+          "firstName": "Asha",
+          "lastName": "Sample",
+          "departmentId": 1,
+          "departmentName": "Academic Services",
+          "title": "Academic Coordinator",
+          "email": "asha.employee@example.com"
+        }
+      ]
+    },
+    "departments": {
+      "method": "GET",
+      "path": "/api/admin/departments",
+      "role": "ADMIN",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": [
+        {
+          "departmentId": 1,
+          "name": "Academic Services"
+        },
+        {
+          "departmentId": 2,
+          "name": "Human Resources"
+        },
+        {
+          "departmentId": 3,
+          "name": "Library Services"
+        }
+      ]
+    },
+    "adminProfile": {
+      "method": "GET",
+      "path": "/api/admin/employees/EMP001",
+      "role": "ADMIN",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": {
+        "employeeId": "EMP001",
+        "firstName": "Asha",
+        "lastName": "Sample",
+        "departmentId": 1,
+        "departmentName": "Academic Services",
+        "title": "Academic Coordinator",
+        "email": "asha.employee@example.com"
+      }
+    },
+    "adminHistory": {
+      "method": "GET",
+      "path": "/api/admin/employees/EMP001/salary/history?year=2026&month=11&sort=asc",
+      "role": "ADMIN",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": [
+        {
+          "id": 4,
+          "paymentDate": "2026-11-27",
+          "amount": "50000.00",
+          "description": "November disbursement"
+        },
+        {
+          "id": 5,
+          "paymentDate": "2026-11-27",
+          "amount": "1250.75",
+          "description": "Supplemental disbursement"
+        }
+      ]
+    },
+    "adminSlip": {
+      "method": "GET",
+      "path": "/api/admin/employees/EMP001/salary/slip?year=2026&month=11",
+      "role": "ADMIN",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/pdf",
+      "filename": "Salary_Slip_EMP001_2026_11.pdf"
+    },
+    "auth": {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": {
+        "employeeId": "EMP001",
+        "displayName": "Asha Sample",
+        "role": "USER",
+        "csrf": {
+          "headerName": "X-CSRF-TOKEN",
+          "token": "[redacted]"
+        }
+      }
+    },
+    "noSession": {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "none",
+      "status": 401,
+      "statusText": "Unauthorized",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.213043173Z",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Sign in to continue.",
+        "path": "/api/auth/me"
+      }
+    },
+    "invalidMonth": {
+      "method": "GET",
+      "path": "/api/employee/salary/summary?year=2026&month=13",
+      "role": "USER",
+      "status": 400,
+      "statusText": "Bad Request",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.222945322Z",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Month must be between 1 and 12.",
+        "path": "/api/employee/salary/summary"
+      }
+    },
+    "forbidden": {
+      "method": "GET",
+      "path": "/api/admin/employees",
+      "role": "USER",
+      "status": 403,
+      "statusText": "Forbidden",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.227882063Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Access denied.",
+        "path": "/api/admin/employees"
+      }
+    },
+    "missingEmployee": {
+      "method": "GET",
+      "path": "/api/admin/employees/EMP404",
+      "role": "ADMIN",
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.236023554Z",
+        "status": 404,
+        "error": "Not Found",
+        "message": "Employee was not found.",
+        "path": "/api/admin/employees/EMP404"
+      }
+    },
+    "missingSlip": {
+      "method": "GET",
+      "path": "/api/employee/salary/slip?year=2026&month=2",
+      "role": "USER",
+      "status": 404,
+      "statusText": "Not Found",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.246481253Z",
+        "status": 404,
+        "error": "Not Found",
+        "message": "No salary slip is available for this month.",
+        "path": "/api/employee/salary/slip"
+      }
+    },
+    "emptyHistory": {
+      "method": "GET",
+      "path": "/api/employee/salary/history",
+      "role": "USER",
+      "status": 200,
+      "statusText": "OK",
+      "contentType": "application/json",
+      "body": []
+    },
+    "csrfMissing": {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "role": "USER",
+      "status": 403,
+      "statusText": "Forbidden",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.267042430Z",
+        "status": 403,
+        "error": "Forbidden",
+        "message": "Invalid CSRF token.",
+        "path": "/api/auth/logout"
+      }
+    },
+    "logout": {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "role": "USER",
+      "status": 204,
+      "statusText": "No Content"
+    },
+    "afterLogout": {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "role": "USER",
+      "status": 401,
+      "statusText": "Unauthorized",
+      "contentType": "application/json",
+      "body": {
+        "timestamp": "2026-12-08T16:31:40.280366717Z",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Sign in to continue.",
+        "path": "/api/auth/me"
+      }
+    }
+  }
+}

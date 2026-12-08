@@ -1,0 +1,22 @@
+<section class="page" id="exceptions">
+  <p class="eyebrow">09 · Exception handling and validation</p>
+  <h1>Expected failures and API errors</h1>
+  <p class="lead">Input, authorization and domain failures have distinct HTTP outcomes. Valid requests with no records remain successful reads.</p>
+  <table class="compact">
+    <caption><strong>Table 5.</strong> Status codes used in normal and exception flows.</caption>
+    <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">Implementation example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">200</th><td>Successful request</td><td>Profile JSON, summary, history, PDF or an empty JSON array for a valid search or history.</td></tr>
+      <tr><th scope="row">204</th><td>Success without a response body</td><td>Logout with the correct session and CSRF header.</td></tr>
+      <tr><th scope="row">400</th><td>Bad request</td><td>Month 13, out-of-range year, month supplied without a year, invalid sort, or a missing or malformed parameter.</td></tr>
+      <tr><th scope="row">401</th><td>Unauthenticated request</td><td>Protected request with no session or an expired session.</td></tr>
+      <tr><th scope="row">403</th><td>Forbidden access</td><td>USER requests an administrator API, or logout is attempted with missing or invalid CSRF in a signed-in session.</td></tr>
+      <tr><th scope="row">404</th><td>Resource unavailable</td><td>Unknown employee, or a valid month without a salary slip.</td></tr>
+      <tr><th scope="row">500</th><td>Unexpected server error</td><td>Generic response for an unforeseen exception, without internal exception details.</td></tr>
+    </tbody>
+  </table>
+  <h2>Where failures are handled</h2>
+  <p><code>HistoryQuery</code> and controller annotations handle parameter binding and bounds on IDs and search input. <code>SalaryPeriod</code> permits years 1000–9999 and months 1–12 and rejects a month without a year. <code>InvalidSalaryPeriodException</code> maps to <code>400</code>. <code>EmployeeNotFoundException</code> and <code>SalarySlipNotFoundException</code> map to <code>404</code>.</p>
+  <p><code>ApiExceptionHandler</code>, a Spring MVC <code>@RestControllerAdvice</code>, writes the structured <code>ApiError</code> document and preserves JSON for a failed request that asks for PDF. The global handler uses a generic message for unexpected failures. The security filter chain writes its own matching JSON errors before MVC handles an application request. OAuth callback failure instead redirects to <code>/login?error</code>.</p>
+  <p>The UI surfaces a relevant message and returns a user with an expired session to the sign-in path when a protected request returns <code>401</code>. A successful empty result stays on the existing page with an empty state. The evidence pages distinguish these conditions using responses from the isolated running application.</p>
+</section>

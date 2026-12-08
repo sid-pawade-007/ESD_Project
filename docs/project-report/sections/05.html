@@ -1,0 +1,13 @@
+<section class="page" id="architecture">
+  <p class="eyebrow">03 · System architecture</p>
+  <h1>Browser, application and database</h1>
+  <p class="lead">The browser presents the salary views. Spring Boot owns identity and business rules. MySQL stores the employee register and disbursements.</p>
+  <figure>
+    <!-- diagram:system-architecture.svg -->
+    <figcaption><strong>Figure 1.</strong> System architecture. Based on the service boundaries and proxy routes documented in <code>docs/architecture.md</code>.</figcaption>
+  </figure>
+  <h2>Request and response</h2>
+  <p>The React browser client calls relative URLs through Axios. Vite serves the UI at <code>localhost:5173</code> and forwards <code>/api</code>, <code>/oauth2</code> and <code>/login/oauth2</code> to Spring Boot. The backend defaults to <code>127.0.0.1:8080</code>. The browser uses one origin for the interface, session cookie and API.</p>
+  <p>Tomcat receives the forwarded request. Spring Security authenticates the session and checks the route and role. Spring MVC then binds request parameters. Controllers delegate to services, repositories execute scoped queries through Hibernate, and the MySQL connection pool supplies connections. The response travels back through the same application and proxy as JSON or a PDF attachment.</p>
+  <div class="note"><strong>Implementation anchors.</strong> The proxy is configured in <code>frontend/vite.config.js</code>, the HTTP client in <code>frontend/src/api.js</code>, and storage and session defaults in <code>backend/src/main/resources/application.yml</code>.</div>
+</section>

@@ -1,0 +1,22 @@
+<section class="page" id="api">
+  <p class="eyebrow">07 · REST API contracts</p>
+  <h1>Session and employee endpoints</h1>
+  <p class="lead">The React client uses relative paths on the Vite origin and sends the session cookie. Financial amounts in JSON are two-decimal strings.</p>
+  <table class="compact">
+    <colgroup><col style="width:34%"><col style="width:24%"><col style="width:42%"></colgroup>
+    <caption><strong>Table 3.</strong> Shared authentication endpoints and USER endpoints.</caption>
+    <thead><tr><th scope="col">Request and access</th><th scope="col">Inputs</th><th scope="col">Response and status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>GET /api/auth/me</code><br>USER or ADMIN</th><td>No path parameters, query or body. Uses the current session.</td><td><strong>200</strong> JSON <code>SessionStatus</code> with employee ID, display name, role and logout CSRF details. <strong>401</strong> for a missing or expired session.</td></tr>
+      <tr><th scope="row"><code>POST /api/auth/logout</code><br>USER or ADMIN</th><td>No body. Sends the session cookie and the CSRF header provided by <code>/api/auth/me</code>.</td><td><strong>204</strong> empty response and invalidated session. <strong>401</strong> without a valid session. <strong>403</strong> for invalid or missing CSRF in a signed-in session.</td></tr>
+      <tr><th scope="row"><code>GET /api/employee/<wbr>profile</code><br>USER</th><td>No path or query parameters.</td><td><strong>200</strong> JSON <code>EmployeeProfile</code>. <strong>404</strong> if the employee is missing.</td></tr>
+      <tr><th scope="row"><code>GET /api/employee/<wbr>salary/summary</code><br>USER</th><td>Required integer <code>year</code> and <code>month</code>.</td><td><strong>200</strong> JSON <code>SalarySummary</code>. <strong>400</strong> for an invalid or missing period, <strong>404</strong> if the employee is missing.</td></tr>
+      <tr><th scope="row"><code>GET /api/employee/<wbr>salary/history</code><br>USER</th><td>Optional <code>year</code>, <code>month</code>, <code>sort</code>. A month requires a year.</td><td><strong>200</strong> JSON <code>SalaryPayment</code> array or <code>[]</code>. <strong>400</strong> for invalid filters, <strong>404</strong> if the employee is missing.</td></tr>
+      <tr><th scope="row"><code>GET /api/employee/<wbr>salary/slip</code><br>USER</th><td>Required integer <code>year</code> and <code>month</code>.</td><td><strong>200</strong> PDF attachment. <strong>400</strong> for an invalid or missing period, <strong>404</strong> for a missing employee or slip.</td></tr>
+    </tbody>
+  </table>
+  <p class="compact">Requests have no JSON body. Employee ID comes from the principal on USER routes. Missing or expired authentication returns <code>401</code>. An administrator calling a USER route receives <code>403</code>.</p>
+  <h2>Response examples and field names</h2>
+  <p class="compact">A profile object contains <code>employeeId</code>, <code>firstName</code>, <code>lastName</code>, <code>departmentId</code>, <code>departmentName</code>, <code>title</code> and <code>email</code>. The session response carries <code>employeeId</code>, <code>displayName</code>, <code>role</code> and <code>csrf</code> (<code>headerName</code>, <code>token</code>). Values for the latter are private to the browser session and are excluded from the evidence.</p>
+  <p class="compact">The captured November summary records <code>monthCount</code> of 2 and <code>monthTotal</code> of <code>"51250.75"</code>. It also returns <code>year</code>, <code>month</code>, <code>yearTotal</code> and <code>latestPayment</code>. The isolated PDF filename is <code>Salary_Slip_EMP001_2026_11.pdf</code>.</p>
+</section>

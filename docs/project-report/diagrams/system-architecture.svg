@@ -1,0 +1,71 @@
+<svg id="system-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" role="img" aria-labelledby="system-diagram-title system-diagram-desc">
+  <title id="system-diagram-title">Academic ERP system architecture</title>
+  <desc id="system-diagram-desc">React uses Vite to send API and OAuth requests to Spring Security. Authorized requests pass through controllers, services and repositories to MySQL. A salary slip service uses PDFBox. Spring Security communicates with Google for OAuth and OpenID Connect.</desc>
+  <defs>
+    <marker id="system-diagram-end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#36636d" stroke-width="1.5"/></marker>
+    <marker id="system-diagram-oauth" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#597487" stroke-width="1.5"/></marker>
+  </defs>
+  <style>
+    #system-diagram .shell { fill:#f1f6f8; stroke:#bdcbd5 }
+    #system-diagram .node { fill:white; stroke:#99b2bf }
+    #system-diagram .accent { fill:#e9f5f1; stroke:#65a396 }
+    #system-diagram .heading { font:600 17px 'IBM Plex Sans',sans-serif; fill:#18364a }
+    #system-diagram .label { font:600 16px 'IBM Plex Sans',sans-serif; fill:#17364a; text-anchor:middle }
+    #system-diagram .detail { font:14px 'IBM Plex Sans',sans-serif; fill:#3d596b; text-anchor:middle }
+    #system-diagram .small { font:13px 'IBM Plex Sans',sans-serif; fill:#425e70 }
+    #system-diagram .edge { fill:none; stroke:#36636d; stroke-width:1.8; marker-end:url(#system-diagram-end) }
+    #system-diagram .two { marker-start:url(#system-diagram-end) }
+    #system-diagram .oauth { fill:none; stroke:#597487; stroke-width:1.6; stroke-dasharray:5 3; marker-start:url(#system-diagram-oauth); marker-end:url(#system-diagram-oauth) }
+  </style>
+  <rect class="node" x="19" y="44" width="181" height="58" rx="6"/>
+  <rect class="node" x="259" y="44" width="200" height="58" rx="6"/>
+  <rect class="node" x="520" y="44" width="181" height="58" rx="6"/>
+  <text class="label" x="109.5" y="69">User / browser</text>
+  <text class="detail" x="109.5" y="89">React UI · Axios API client</text>
+  <text class="label" x="359" y="69">Vite frontend and proxy</text>
+  <text class="detail" x="359" y="89">One browser origin · :5173</text>
+  <text class="label" x="610.5" y="69">Google</text>
+  <text class="detail" x="610.5" y="89">OAuth 2.0 and OIDC</text>
+  <path class="edge two" d="M201 73H257"/>
+  <path class="oauth" d="M109 42V17H610V42"/>
+  <rect x="238" y="3" width="243" height="28" rx="4" fill="#fff"/>
+  <text class="detail" x="359" y="21">Account selection and callback</text>
+
+  <rect class="shell" x="19" y="143" width="682" height="193" rx="8"/>
+  <text class="heading" x="131" y="170">Spring Boot backend</text>
+  <path class="edge two" d="M359 104V125H96V193"/>
+  <text class="small" x="130" y="118">API and OAuth routes</text>
+  <path class="oauth" d="M610 104V181H141V193"/>
+  <text class="small" x="405" y="162">Code exchange and ID token</text>
+
+  <rect class="accent" x="35" y="195" width="142" height="61" rx="5"/>
+  <rect class="node" x="204" y="195" width="137" height="61" rx="5"/>
+  <rect class="node" x="367" y="195" width="137" height="61" rx="5"/>
+  <rect class="node" x="530" y="195" width="155" height="61" rx="5"/>
+  <text class="label" x="106" y="220">Spring Security</text>
+  <text class="detail" x="106" y="242">Session and roles</text>
+  <text class="label" x="272.5" y="220">Controllers</text>
+  <text class="detail" x="272.5" y="242">HTTP and DTOs</text>
+  <text class="label" x="435.5" y="220">Services</text>
+  <text class="detail" x="435.5" y="242">Dates and totals</text>
+  <text class="label" x="607.5" y="220">Repositories</text>
+  <text class="detail" x="607.5" y="242">Scoped queries</text>
+  <path class="edge two" d="M178 226H202 M343 226H365 M506 226H528"/>
+
+  <rect class="node" x="367" y="271" width="137" height="50" rx="5"/>
+  <rect class="node" x="530" y="271" width="155" height="50" rx="5"/>
+  <text class="label" x="435.5" y="292">PDF generation</text>
+  <text class="detail" x="435.5" y="311">PDFBox + Noto fonts</text>
+  <text class="label" x="607.5" y="292">JPA / Hibernate</text>
+  <text class="detail" x="607.5" y="311">Entity and SQL mapping</text>
+  <path class="edge two" d="M436 258V269 M608 258V269"/>
+  <path class="edge two" d="M608 323V367"/>
+  <rect class="accent" x="530" y="369" width="155" height="61" rx="6"/>
+  <text class="label" x="607.5" y="395">MySQL</text>
+  <text class="detail" x="607.5" y="416">Three tables · SELECT</text>
+  <text class="small" x="621" y="355">JDBC</text>
+  <line x1="35" y1="371" x2="62" y2="371" stroke="#36636d" stroke-width="1.8"/>
+  <text class="small" x="73" y="376">Application request and response</text>
+  <line x1="35" y1="396" x2="62" y2="396" stroke="#597487" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text class="small" x="73" y="401">OAuth and OpenID Connect exchange</text>
+</svg>

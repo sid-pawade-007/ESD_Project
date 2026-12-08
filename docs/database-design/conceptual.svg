@@ -1,0 +1,58 @@
+<svg id="conceptual-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 442" role="img" aria-labelledby="conceptual-title conceptual-desc">
+  <title id="conceptual-title">Conceptual UML class diagram for employee salary history</title>
+  <desc id="conceptual-desc">A department has zero or more employees, and an employee has zero or more disbursements. Each child has exactly one parent.</desc>
+  <style>
+    #conceptual-diagram .box { fill:#f7f9fb; stroke:#a3b3c1; stroke-width:1; }
+    #conceptual-diagram .head { fill:#17354b; }
+    #conceptual-diagram .class { font:700 16px 'IBM Plex Sans',sans-serif; fill:white; }
+    #conceptual-diagram .attr { font:14px 'IBM Plex Mono',monospace; fill:#142b3b; }
+    #conceptual-diagram .type { fill:#31556c; }
+    #conceptual-diagram .multiplicity { font:700 14px 'IBM Plex Sans',sans-serif; fill:#17354b; }
+    #conceptual-diagram .label { font:14px 'IBM Plex Sans',sans-serif; fill:#31556c; }
+    #conceptual-diagram .link { stroke:#27746b; stroke-width:2; }
+  </style>
+
+  <path class="link" d="M274 100v44 M274 290v44"/>
+  <text class="multiplicity" x="289" y="115">1</text>
+  <text class="multiplicity" x="289" y="138">0..*</text>
+  <text class="label" x="339" y="127">employs</text>
+  <text class="multiplicity" x="289" y="305">1</text>
+  <text class="multiplicity" x="289" y="328">0..*</text>
+  <text class="label" x="339" y="317">receives</text>
+
+  <rect class="box" x="67" y="6" width="546" height="94" rx="5"/>
+  <rect class="head" x="67" y="6" width="546" height="28" rx="4"/>
+  <text class="class" x="83" y="25">Departments</text>
+  <text class="attr" x="83" y="52">
+    <tspan x="83">department_id</tspan><tspan x="83" dy="18">name</tspan><tspan x="83" dy="18">capacity</tspan>
+  </text>
+  <text class="attr type" x="325" y="52">
+    <tspan x="325">Integer [PK]</tspan><tspan x="325" dy="18">String</tspan><tspan x="325" dy="18">Integer</tspan>
+  </text>
+
+  <rect class="box" x="67" y="144" width="546" height="146" rx="5"/>
+  <rect class="head" x="67" y="144" width="546" height="28" rx="4"/>
+  <text class="class" x="83" y="163">Employees</text>
+  <text class="attr" x="83" y="189">
+    <tspan x="83">employee_id</tspan><tspan x="83" dy="15">first_name</tspan><tspan x="83" dy="15">last_name</tspan>
+    <tspan x="83" dy="15">email</tspan><tspan x="83" dy="15">title</tspan><tspan x="83" dy="15">photograph_path</tspan>
+    <tspan x="83" dy="15">department</tspan>
+  </text>
+  <text class="attr type" x="325" y="189">
+    <tspan x="325">String [PK]</tspan><tspan x="325" dy="15">String</tspan><tspan x="325" dy="15">String</tspan>
+    <tspan x="325" dy="15">String [unique]</tspan><tspan x="325" dy="15">String</tspan><tspan x="325" dy="15">String [0..1]</tspan>
+    <tspan x="325" dy="15">Departments [FK]</tspan>
+  </text>
+
+  <rect class="box" x="67" y="334" width="546" height="104" rx="5"/>
+  <rect class="head" x="67" y="334" width="546" height="28" rx="4"/>
+  <text class="class" x="83" y="353">Employee_Salary</text>
+  <text class="attr" x="83" y="379">
+    <tspan x="83">id</tspan><tspan x="83" dy="13">employee_id</tspan><tspan x="83" dy="13">payment_date</tspan>
+    <tspan x="83" dy="13">amount</tspan><tspan x="83" dy="13">description</tspan>
+  </text>
+  <text class="attr type" x="325" y="379">
+    <tspan x="325">Long [PK]</tspan><tspan x="325" dy="13">Employees [FK]</tspan><tspan x="325" dy="13">Date</tspan>
+    <tspan x="325" dy="13">Decimal</tspan><tspan x="325" dy="13">String [0..1]</tspan>
+  </text>
+</svg>

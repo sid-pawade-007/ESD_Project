@@ -1,0 +1,17 @@
+<section class="page" id="abstraction">
+  <p class="eyebrow">03 · System architecture continued</p>
+  <h1>API abstraction</h1>
+  <p class="lead">React depends on the request and response contract. Controllers, services and repositories carry the database and domain responsibilities behind that contract.</p>
+  <figure>
+    <!-- diagram:api-abstraction.svg -->
+    <figcaption><strong>Figure 2.</strong> Employee history request and response across the API boundary. The read identity comes from the authenticated session.</figcaption>
+  </figure>
+  <h2>Separation of responsibilities</h2>
+  <ul>
+    <li><strong>Frontend API client.</strong> <code>api.js</code> exposes <code>employeeHistory</code> and the corresponding administrator call. Views use <code>useResource</code> for loading and error state and render the returned payment fields. The slip client reads a PDF as a Blob and can cancel a pending download when the view is left.</li>
+    <li><strong>HTTP controller.</strong> <code>EmployeeController.history</code> receives a <code>HistoryQuery</code> and the <code>ErpPrincipal</code>. It forwards the employee ID, period and sort direction to the service. The administrator route instead accepts a validated path identifier after its ADMIN role check.</li>
+    <li><strong>Service and repository.</strong> <code>SalaryReadService.getHistory</code> applies the date rules and chooses <code>findByEmployeeId</code> or <code>findByEmployeeIdAndPaymentDateBetween</code>. <code>SalaryDisbursementRepository</code> expresses the persistence queries over the <code>SalaryDisbursement</code> entity.</li>
+    <li><strong>Data mapping.</strong> The service creates a <code>SalaryPayment</code> DTO for each result. For an administrator directory, <code>EmployeeRepository.searchDirectory</code> directly projects to <code>EmployeeProfile</code>. The transport exposes selected fields, independent of JPA association loading.</li>
+  </ul>
+  <p>The browser receives the DTO contract and has no MySQL connection or database password. A change in schema indexing or repository query strategy can stay behind this boundary if HTTP paths, fields and meanings remain stable.</p>
+</section>

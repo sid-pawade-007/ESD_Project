@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MT2026097 · Academic ERP Database Design</title>
+<style>
+  :root { --ink:#172d3d; --body:#223746; --muted:#4b6271; --navy:#17354b; --accent:#226b61; --line:#bfcdd6; --pale:#edf5f3; --wash:#f4f7fa; }
+  @page { size:A4; margin:0; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--body); background:white; font:11pt/1.46 'IBM Plex Sans', 'DejaVu Sans', sans-serif; }
+  .page { position:relative; width:210mm; min-height:296.8mm; padding:17mm 15mm 22mm; break-after:page; }
+  .page:last-child { break-after:auto; }
+  @media screen { body { background:#e3eaef; } .page { margin:12px auto; background:white; box-shadow:0 2px 12px #a9b7c0; } }
+  @media print { body { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
+  .page::before, .page::after { position:absolute; left:15mm; right:15mm; color:var(--muted); font-size:8.8pt; letter-spacing:.02em; }
+  .page::before { top:8mm; content:'Academic ERP · Human Resources'; }
+  .page::after { bottom:8mm; content:'MT2026097  /  Database Design                                      ' attr(data-page) ' / 11'; border-top:1px solid var(--line); padding-top:2mm; white-space:pre; text-align:right; }
+  .cover { padding-top:44mm; }
+  .cover::before { content:'CSE513B · Enterprise Software Development'; }
+  .eyebrow { margin:0 0 2.5mm; color:var(--accent); font-size:9.25pt; line-height:1.3; font-weight:700; text-transform:uppercase; letter-spacing:.09em; }
+  h1,h2,h3,th { color:var(--ink); }
+  h1 { font-size:26pt; line-height:1.12; margin:0 0 6mm; font-weight:650; letter-spacing:-.024em; }
+  h2 { font-size:14.5pt; line-height:1.22; margin:6mm 0 2.5mm; font-weight:650; }
+  h3 { font-size:11.5pt; line-height:1.25; margin:4mm 0 1.7mm; font-weight:650; }
+  p { margin:0 0 3.4mm; }
+  .lead { font-size:12.4pt; color:var(--muted); margin-bottom:6mm; }
+  .cover h1 { font-size:42pt; max-width:150mm; margin:5mm 0 7mm; line-height:1.08; }
+  .cover .lead { font-size:18pt; max-width:140mm; }
+  .cover .accent { width:36mm; height:2.3mm; margin:14mm 0 10mm; background:var(--accent); }
+  .cover dl { display:grid; grid-template-columns:40mm 1fr; gap:3mm 4mm; padding:7mm; margin:21mm 0 7mm; color:var(--ink); background:var(--wash); }
+  .cover dt { color:var(--muted); }
+  .cover dd { margin:0; font-weight:650; }
+  .contents { list-style:none; padding:0; margin:0 0 7mm; }
+  .contents li { border-bottom:1px solid var(--line); }
+  .contents a { text-decoration:none; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:3mm; padding:2mm 0; }
+  .contents .sub a { padding-left:7mm; color:var(--muted); }
+  .refs { margin:0; padding-left:5mm; }
+  .refs li { margin:1mm 0; }
+  .note { padding:3.8mm 4.5mm; margin:4.4mm 0; background:var(--pale); border-left:2px solid var(--accent); }
+  .note p:last-child { margin-bottom:0; }
+  .compact { font-size:10.25pt; line-height:1.36; }
+  code,pre { font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace; }
+  code { font-size:.88em; color:#183e52; }
+  pre { margin:0 0 4mm; border:1px solid var(--line); padding:3mm 2.7mm; font-size:8.75pt; line-height:1.39; white-space:pre; background:var(--wash); }
+  .comment { color:#4a6470; }
+  table { width:100%; border-collapse:collapse; margin:0 0 4mm; font-size:10pt; line-height:1.36; }
+  caption,figcaption { text-align:left; margin:0 0 2mm; color:var(--muted); font-size:9.7pt; line-height:1.36; }
+  caption strong,figcaption strong { color:var(--navy); }
+  th,td { padding:2.2mm 2.4mm; border-bottom:1px solid #d9e2e7; text-align:left; vertical-align:top; }
+  thead { background:var(--navy); }
+  thead th { color:white; font-size:9.6pt; font-weight:650; }
+  tbody th { font-weight:600; }
+  tbody tr:nth-child(even) { background:var(--wash); }
+  .mapping th:nth-child(1) { width:21%; }
+  .mapping th:nth-child(2) { width:16%; }
+  .mapping th:nth-child(3) { width:24%; }
+  .mapping th:nth-child(4) { width:9%; }
+  figure { margin:0 0 4mm; }
+  figure svg { display:block; width:100%; height:auto; margin:0 0 2.5mm; }
+  .design dl { margin:0; }
+  .design dt { font-weight:650; color:var(--ink); margin-bottom:1mm; }
+  .design dd { margin:0 0 5mm; }
+  .trace th:first-child { width:26%; }
+  .trace td:nth-child(2) { width:25%; }
+</style>
+</head>
+<body>
+<section class="page cover" data-page="01" aria-labelledby="cover">
+  <p class="eyebrow">Course deliverable 02</p>
+  <h1 id="cover">Database Design</h1>
+  <p class="lead">Academic ERP<br>Employee View Salary History</p>
+  <div class="accent"></div>
+  <p>Conceptual model, object–relational mapping and MySQL implementation</p>
+  <dl>
+    <dt>Roll number</dt><dd>MT2026097</dd>
+    <dt>Module</dt><dd>Human Resources</dd>
+    <dt>Assigned use case</dt><dd>4.3 · Employee View Salary History</dd>
+    <dt>Course</dt><dd>CSE513B · Enterprise Software Development</dd>
+  </dl>
+  <p class="compact">Individual mini project · Database design component (20%)</p>
+</section>
+
+<section class="page" data-page="02" id="scope">
+  <p class="eyebrow">Contents and project scope</p>
+  <h1>Contents</h1>
+  <ol class="contents">
+    <li><a href="#scope"><span>1 · Project scope</span><span>2</span></a></li>
+    <li><a href="#conceptual"><span>2 · Conceptual design</span><span>3</span></a></li>
+    <li><a href="#logical"><span>3 · Logical design and object–relational mapping</span><span>4–6</span></a></li>
+    <li><a href="#create"><span>4 · Implementation design and SQL scripts</span><span>7–9</span></a></li>
+    <li class="sub"><a href="#create"><span>4.1 · Setup and create script</span><span>7</span></a></li>
+    <li class="sub"><a href="#alter"><span>4.2 · Alter script and runtime privileges</span><span>8</span></a></li>
+    <li class="sub"><a href="#insert"><span>4.3 · Insert script and synthetic data</span><span>9</span></a></li>
+    <li><a href="#decisions"><span>5 · Database design decisions</span><span>10</span></a></li>
+    <li><a href="#traceability"><span>6 · Requirement traceability</span><span>11</span></a></li>
+    <li><a href="#conclusion"><span>7 · Conclusion</span><span>11</span></a></li>
+  </ol>
+  <h2>1 · Project scope</h2>
+  <p>The allocation assigns use case 4.3 to MT2026097. The use-case catalog requires employees to sign in, view salary and disbursement history, and download a salary slip for a particular month. The course brief requires Google OAuth with separate ADMIN and USER accounts and a single PDF that covers conceptual design, object–relational mapping and database scripts.</p>
+  <p>The implemented scope includes employee profiles, monthly and annual totals, a filterable history and monthly PDF slips. A read-only administrator directory supports the role demonstration, with access to employee profiles, histories and slips.</p>
+  <h3>Project references</h3>
+  <ul class="refs compact">
+    <li><em>ESD_Project_UseCase_Allocation.pdf</em>, p. 1, student-to-use-case mapping.</li>
+    <li><em>Academic ERP Project Usecases.pdf</em>, p. 3, §4.3, assigned functionality.</li>
+    <li><em>CSE513B_ESD_Project_Deliverables.pdf</em>, p. 1, deliverables and evaluation weights.</li>
+    <li><em>ESD_Project_UML.jpg</em>, original Academic ERP data model.</li>
+    <li><em>docs/requirements.md</em>, approved decisions. SQL, JPA entities, Spring Data repositories and the security configuration provide the implementation evidence.</li>
+  </ul>
+</section>
+
+<section class="page" data-page="03" id="conceptual">
+  <p class="eyebrow">02 · Conceptual design</p>
+  <h1>Three entities and two associations</h1>
+  <p class="lead">The model follows the relevant portion of the supplied Academic ERP UML.</p>
+  <figure>
+    <!-- diagram:conceptual.svg -->
+    <figcaption><strong>Figure 1.</strong> UML class diagram. Each employee belongs to exactly one department. Each disbursement belongs to exactly one employee. A department or employee may have zero children.</figcaption>
+  </figure>
+  <p><strong>Departments</strong> holds the employee’s organizational unit for profiles, slips and directory filtering. The capacity attribute is retained from the UML for department metadata.</p>
+  <p><strong>Employees</strong> holds the stable employee ID, registered email and profile fields. The email connects the verified Google identity to the employee record. The ID joins the employee to payments.</p>
+  <p><strong>Employee_Salary</strong> holds one actual disbursement per row. Its date and exact amount determine history, period totals and slip line items.</p>
+</section>
+
+<section class="page" data-page="04" id="logical">
+  <p class="eyebrow">03 · Logical design</p>
+  <h1>Column and Java field mappings</h1>
+  <p class="lead">Each table maps to a Java entity. Foreign-key columns map to entity references on the child.</p>
+  <p class="compact">No column declares an explicit SQL <code>DEFAULT</code>. The two identity keys are generated when omitted. The nullable <code>photograph_path</code> and <code>description</code> fields can be omitted and stored as <code>NULL</code>. SQL lengths and nullability below apply at storage time.</p>
+  <table class="mapping">
+    <caption><strong>Table 1.</strong> <code>Departments</code> → <code>Department</code></caption>
+    <thead><tr><th scope="col">SQL column</th><th scope="col">SQL type</th><th scope="col">Java field and type</th><th scope="col">Null?</th><th scope="col">Keys and constraints</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>department_id</code></th><td><code>INT</code></td><td><code>id</code> · Integer</td><td>No</td><td>PK and <code>AUTO_INCREMENT</code></td></tr>
+      <tr><th scope="row"><code>name</code></th><td><code>VARCHAR(100)</code></td><td><code>name</code> · String</td><td>No</td><td>Maximum 100 characters</td></tr>
+      <tr><th scope="row"><code>capacity</code></th><td><code>INT</code></td><td><code>capacity</code> · Integer</td><td>No</td><td>No additional range check</td></tr>
+    </tbody>
+  </table>
+  <table class="mapping">
+    <caption><strong>Table 2.</strong> <code>Employees</code> → <code>Employee</code></caption>
+    <thead><tr><th scope="col">SQL column</th><th scope="col">SQL type</th><th scope="col">Java field and type</th><th scope="col">Null?</th><th scope="col">Keys and constraints</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>employee_id</code></th><td><code>VARCHAR(20)</code></td><td><code>id</code> · String</td><td>No</td><td>PK, assigned during data provisioning</td></tr>
+      <tr><th scope="row"><code>first_name</code></th><td><code>VARCHAR(100)</code></td><td><code>firstName</code> · String</td><td>No</td><td>Maximum 100 characters</td></tr>
+      <tr><th scope="row"><code>last_name</code></th><td><code>VARCHAR(100)</code></td><td><code>lastName</code> · String</td><td>No</td><td>Maximum 100 characters</td></tr>
+      <tr><th scope="row"><code>email</code></th><td><code>VARCHAR(254)</code></td><td><code>email</code> · String</td><td>No</td><td><code>uq_employees_email</code>, case-insensitive and accent-sensitive</td></tr>
+      <tr><th scope="row"><code>title</code></th><td><code>VARCHAR(100)</code></td><td><code>title</code> · String</td><td>No</td><td>Maximum 100 characters</td></tr>
+      <tr><th scope="row"><code>photograph_path</code></th><td><code>VARCHAR(255)</code></td><td><code>photographPath</code> · String</td><td>Yes</td><td>Optional path, maximum 255 characters</td></tr>
+      <tr><th scope="row"><code>department</code></th><td><code>INT</code></td><td><code>department</code> · Department</td><td>No</td><td>FK → <code>Departments.department_id</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note compact">
+    <p>Each primary key is indexed. <code>Employees</code> also has the unique email index and <code>idx_employees_department</code> on <code>department</code> for department filtering and FK lookups.</p>
+  </div>
+</section>
+
+<section class="page" data-page="05" id="relational">
+  <p class="eyebrow">03 · Logical design continued</p>
+  <h1>Salary mapping and relational schema</h1>
+  <table class="mapping">
+    <caption><strong>Table 3.</strong> <code>Employee_Salary</code> → <code>SalaryDisbursement</code></caption>
+    <thead><tr><th scope="col">SQL column</th><th scope="col">SQL type</th><th scope="col">Java field and type</th><th scope="col">Null?</th><th scope="col">Keys and constraints</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>id</code></th><td><code>BIGINT</code></td><td><code>id</code> · Long</td><td>No</td><td>PK and <code>AUTO_INCREMENT</code></td></tr>
+      <tr><th scope="row"><code>employee_id</code></th><td><code>VARCHAR(20)</code></td><td><code>employee</code> · Employee</td><td>No</td><td>FK → <code>Employees.employee_id</code></td></tr>
+      <tr><th scope="row"><code>payment_date</code></th><td><code>DATE</code></td><td><code>paymentDate</code> · LocalDate</td><td>No</td><td>Calendar date</td></tr>
+      <tr><th scope="row"><code>amount</code></th><td><code>DECIMAL(12,2)</code></td><td><code>amount</code> · BigDecimal</td><td>No</td><td><code>chk_salary_amount_positive</code> requires <code>amount &gt; 0</code></td></tr>
+      <tr><th scope="row"><code>description</code></th><td><code>VARCHAR(500)</code></td><td><code>description</code> · String</td><td>Yes</td><td>Optional text, maximum 500 characters</td></tr>
+    </tbody>
+  </table>
+  <p>The salary table has its primary-key index plus the non-unique <code>idx_salary_employee_date_id</code> on <code>(employee_id, payment_date, id)</code>. The composite key order supports employee-scoped date ranges and deterministic ordering when several rows have the same date.</p>
+  <h2>Foreign-key paths</h2>
+  <figure>
+    <!-- diagram:relational.svg -->
+    <figcaption><strong>Figure 2.</strong> Relational schema. Arrows point from each foreign key to the referenced primary key. Both foreign keys are required.</figcaption>
+  </figure>
+  <div class="note">
+    <p><strong>Referential integrity.</strong> InnoDB requires a matching parent through <code>fk_employees_department</code> and <code>fk_salary_employee</code>. Both use the effective default <code>RESTRICT</code> behavior for parent deletion and key updates.</p>
+  </div>
+</section>
+
+<section class="page" data-page="06" id="orm">
+  <p class="eyebrow">03 · Logical design continued</p>
+  <h1>JPA ownership and repository reads</h1>
+  <table>
+    <caption><strong>Table 4.</strong> Mapping annotations and their roles in the implementation.</caption>
+    <thead><tr><th scope="col">Annotation</th><th scope="col">Where and how it is used</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>@Entity</code>, <code>@Table</code></th><td>All three Java classes are JPA entities with explicit SQL table names.</td></tr>
+      <tr><th scope="row"><code>@Id</code>, <code>@GeneratedValue</code></th><td>Each entity’s <code>id</code> maps to its primary key. Department and salary use <code>GenerationType.IDENTITY</code>. Employee IDs are strings mapped without a generator.</td></tr>
+      <tr><th scope="row"><code>@Column</code></th><td>Maps scalar fields by column name and supplies length, nullability, uniqueness or precision and scale where declared.</td></tr>
+      <tr><th scope="row"><code>@ManyToOne</code>, <code>@JoinColumn</code></th><td><code>Employee.department</code> owns <code>Employees.department</code>. <code>SalaryDisbursement.employee</code> owns <code>Employee_Salary.employee_id</code>. Both associations are <code>LAZY</code> and required (<code>optional=false</code>). Each join column has <code>nullable=false</code>.</td></tr>
+      <tr><th scope="row">Parent-side collections</th><td>The two relationships are unidirectional in Java. No <code>@OneToMany</code> mappings are declared. Repositories query children by their owning association.</td></tr>
+    </tbody>
+  </table>
+  <h2>Fetch strategies</h2>
+  <p>The employee profile repository method uses <code>@EntityGraph(attributePaths = "department")</code> to fetch the department for that read. Directory search joins the department and projects an <code>EmployeeProfile</code> DTO. History filters by employee and date, and summary queries project a count and decimal sum. These reads avoid loading inverse collections.</p>
+  <h2>Exact types and schema validation</h2>
+  <p><code>BigDecimal</code> maps to <code>DECIMAL(12,2)</code> for exact INR values and annual or monthly sums. <code>LocalDate</code> maps to <code>DATE</code> so month and year boundaries follow stored calendar dates without time-zone conversion.</p>
+  <p>The application uses <code>ddl-auto: validate</code> and standard physical naming. Hibernate checks mapped tables and columns against the existing schema at startup. SQL initialization is disabled. The isolated MySQL metadata check verifies indexes and constraints separately.</p>
+  <p class="compact">Request validation applies separately. <code>SalaryPeriod</code> accepts years 1000–9999 and months 1–12, and requires a year when filtering by month. Admin target IDs must match the controller’s 1–20 character pattern.</p>
+  <h2>Normalization</h2>
+  <p>Each row represents one department, one employee or one disbursement with a single-column primary key. A payment references the employee ID. Profile details stay with the employee and department details stay with the department. Unique, non-null email provides another employee key under its collation. Period totals are derived from payments. This analysis relies on the implemented keys and relationships. No dependencies between non-key attributes are assumed.</p>
+</section>
+
+<section class="page" data-page="07" id="create">
+  <p class="eyebrow">04 · Implementation design</p>
+  <h1>4.1 · Setup and create script</h1>
+  <p>On a fresh MySQL 8.4 installation, the project’s provisioning script creates the database if it is absent and selects it when running the SQL files. The database creation statement belongs to provisioning. The three files below operate on the selected database.</p>
+  <pre>CREATE DATABASE academic_erp CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;</pre>
+  <p>Execute <strong>create → alter → insert</strong> in that order. The create script establishes the InnoDB tables and primary keys. It defines the shared character set and table collation, with a dedicated case-insensitive, accent-sensitive collation for employee email.</p>
+  <figure>
+    <figcaption><strong>Listing 1.</strong> Complete <code>create_academic_erp.sql</code>.</figcaption>
+    <!-- sql:create_academic_erp.sql -->
+  </figure>
+</section>
+
+<section class="page" data-page="08" id="alter">
+  <p class="eyebrow">04 · Implementation design continued</p>
+  <h1>4.2 · Constraints and privileges</h1>
+  <p>The alter script adds the employee email uniqueness constraint, both foreign keys and the positive amount check. The indexes support department filtering and ordered salary reads.</p>
+  <figure>
+    <figcaption><strong>Listing 2.</strong> Complete <code>alter_academic_erp.sql</code>.</figcaption>
+    <!-- sql:alter_academic_erp.sql -->
+  </figure>
+  <h2>Runtime database account</h2>
+  <p>Provisioning uses a separate MySQL application account, <code>academic_erp_app</code>, for TCP connections from <code>127.0.0.1</code>. A local administrative account performs database setup. The runtime account receives these table-level grants after provisioning.</p>
+  <pre>GRANT SELECT ON academic_erp.Departments
+    TO 'academic_erp_app'@'127.0.0.1';
+GRANT SELECT ON academic_erp.Employees
+    TO 'academic_erp_app'@'127.0.0.1';
+GRANT SELECT ON academic_erp.Employee_Salary
+    TO 'academic_erp_app'@'127.0.0.1';</pre>
+  <p>Identity lookup, directory search, profile and payment reads, and salary totals all use read queries. Spring Security manages session state, and the application generates slips in memory. Schema validation also operates against the existing tables. Runtime access therefore needs only <code>SELECT</code> on these tables. Provisioning retains responsibility for schema and seed changes.</p>
+</section>
+
+<section class="page" data-page="09" id="insert">
+  <p class="eyebrow">04 · Implementation design continued</p>
+  <h1>4.3 · Synthetic data</h1>
+  <p>The insert script loads parent rows first, then children, in one transaction. It creates three departments, three employees and seven disbursements across two calendar years. The example emails are synthetic placeholders.</p>
+  <figure>
+    <figcaption><strong>Listing 3.</strong> Complete <code>insert_academic_erp.sql</code>.</figcaption>
+    <!-- sql:insert_academic_erp.sql -->
+  </figure>
+  <div class="note">
+    <p><strong>Fixture coverage.</strong> EMP001 has payments of INR 50,000.00 and INR 1,250.75 on 27 Nov 2026. Both appear in a November slip and sum to INR 51,250.75. EMP003 has no disbursements and exercises the valid empty-history case.</p>
+  </div>
+</section>
+
+<section class="page design" data-page="10" id="decisions">
+  <p class="eyebrow">05 · Database design decisions</p>
+  <h1>Scope, payments and identity</h1>
+  <p class="lead">The course defines the required flow and design artifacts. The approved design specifies how the implementation meets them.</p>
+  <dl>
+    <dt>Three tables support the entire read flow.</dt>
+    <dd>The use case needs employee identity, organizational context and payment history. Departments supplies the department name. Employees supplies the profile, login match and salary owner. Employee_Salary supplies the disbursements. Student records, courses, placements, billing and other ERP entities supply no data for these reads. Employee registration and salary disbursement belong to other use cases.</dd>
+    <dt>Salary means recorded disbursements in a calendar period.</dt>
+    <dd>The requirement calls for salary and disbursement history. The approved design calculates monthly and annual figures from actual payments whose <code>payment_date</code> falls in the selected calendar month or year. The assigned view has no contractual salary source or gross-to-net payroll calculation. Deductions, tax, gross pay, payroll status and new disbursements would require separate source data and workflows.</dd>
+    <dt>Multiple payments can occur on the same date or month.</dt>
+    <dd>A disbursement ID distinguishes each payment. A monthly slip itemizes every matching row, including a supplemental payment. No uniqueness rule on employee and date or employee and month collapses those records. Exact decimals preserve paise in each payment and total.</dd>
+    <dt>Google supplies identity and Spring Security supplies access control.</dt>
+    <dd>Spring Security validates the Google OpenID Connect response. The application requires a verified Gmail or Google Workspace email, strips surrounding whitespace, lowercases it, and looks up the matching <code>Employees.email</code>. Unregistered identities are rejected. Once an employee matches, the server-side administrator allowlist determines ADMIN or USER. The session principal carries the employee ID and role.</dd>
+    <dt>The schema stores employee identity only once.</dt>
+    <dd>Because the verified email maps directly to an existing employee, authentication requires no local password, identity-mapping or role table. Role configuration and sessions belong to the backend. Spring Security guards the administrator endpoints, and employee requests use the session principal as the salary owner. The runtime database account performs the same read-only queries for either role.</dd>
+  </dl>
+</section>
+
+<section class="page" data-page="11" id="traceability">
+  <p class="eyebrow">06 · Requirement traceability</p>
+  <h1>From requirements to implementation</h1>
+  <table class="trace">
+    <caption><strong>Table 5.</strong> Features, data dependencies and application components.</caption>
+    <thead><tr><th scope="col">Requirement or decision</th><th scope="col">Data dependency</th><th scope="col">Implementation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Employee login</th><td><code>Employees.email</code></td><td><code>SecurityConfig</code>, <code>GoogleOidcUserService</code> and the case-insensitive employee lookup.</td></tr>
+      <tr><th scope="row">Employee identification</th><td><code>Employees.employee_id</code> and <code>department</code></td><td><code>ErpPrincipal</code> carries the employee ID. <code>EmployeeController</code> and <code>SalaryReadService</code> load the profile and department.</td></tr>
+      <tr><th scope="row">Salary history</th><td><code>Employee_Salary</code></td><td><code>SalaryReadService</code> applies the employee and period scope. <code>SalaryDisbursementRepository</code> reads ordered rows.</td></tr>
+      <tr><th scope="row">Monthly salary</th><td><code>payment_date</code>, <code>amount</code></td><td><code>SalaryPeriod</code> supplies month bounds. The repository returns the number and exact sum of matching disbursements.</td></tr>
+      <tr><th scope="row">Annual salary</th><td><code>payment_date</code>, <code>amount</code></td><td>The same summary query uses calendar-year bounds for the annual total.</td></tr>
+      <tr><th scope="row">Monthly salary slip</th><td>All three tables</td><td><code>SalarySlipController</code> and <code>SalarySlipService</code> render a PDF from the profile, department and disbursements for a paid month.</td></tr>
+      <tr><th scope="row">Administrator access</th><td><code>Employees.email</code> and target employee ID</td><td>The OIDC service assigns the role using the server allowlist. <code>SecurityConfig</code> guards ADMIN routes before the directory and salary services run.</td></tr>
+      <tr><th scope="row">Employee-specific authorization</th><td><code>Employees.employee_id</code> and salary FK</td><td>Employee controllers obtain the ID from <code>ErpPrincipal</code>. Service reads constrain the query to that employee.</td></tr>
+    </tbody>
+  </table>
+  <h2 id="conclusion">7 · Conclusion</h2>
+  <p>The three-table design preserves the applicable Academic ERP relationships and supports reproducible, employee-scoped salary reads. MySQL enforces keys and valid payment amounts, JPA maps the owning associations, and Spring Security enforces access. The provided SQL scripts recreate the documented schema and synthetic fixture for an isolated test.</p>
+</section>
+</body>
+</html>

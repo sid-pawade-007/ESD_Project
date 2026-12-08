@@ -1,0 +1,23 @@
+<section class="page test-page" id="testing">
+  <p class="eyebrow">10 · Testing and results</p>
+  <h1>Test evidence and manual verification</h1>
+  <p class="compact">In Phases 12–13, 61 backend tests and 21 frontend tests passed, for 82 total. The report-time reruns produced the same counts. The 37 HTTP and security checks are included in the backend count. The clean Maven build, lockfile installation, frontend production build and ZIP extraction passed. The native MySQL fixture checked the canonical scripts, restricted grants, Hibernate validation and generated PDFs.</p>
+  <table class="compact results">
+    <caption><strong>Table 6.</strong> Selected verification cases. Phase 8 live evidence is based on the user's account verification.</caption>
+    <thead><tr><th>Scenario</th><th>Expected result</th><th>Actual result</th><th>Method</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><th>Backend build and suites</th><td>Runnable JAR, clean tests</td><td>61 passed, including 37 HTTP/security checks</td><td>Automated in extracted ZIP</td><td>Pass</td></tr>
+      <tr><th>Frontend build and suites</th><td>Lockfile install, bundle and tests</td><td>Production build, 21 passed</td><td>Automated in extracted ZIP</td><td>Pass</td></tr>
+      <tr><th>Schema and data</th><td>Valid three-table mapping, least privilege</td><td>DDL and seeds executed. Validation passed and writes were denied.</td><td>Isolated native MySQL</td><td>Pass</td></tr>
+      <tr><th>November payments</th><td>Two rows total ₹51,250.75</td><td>Exact total, two entries and A4 slip</td><td>Automated and isolated</td><td>Pass</td></tr>
+      <tr><th>Access controls</th><td>Anonymous or expired sessions get 401. Wrong role gets 403.</td><td>Expected codes, scoped records and protected downloads</td><td>MockMvc and fixture sessions</td><td>Pass</td></tr>
+      <tr><th>Invalid and empty requests</th><td>Bad period 400, absent slip or employee 404, empty history 200</td><td>Expected statuses and JSON error bodies</td><td>MockMvc, isolated API capture</td><td>Pass</td></tr>
+      <tr><th>Logout and identity checks</th><td>Missing CSRF denied. Valid logout ends session. Unregistered identity rejected.</td><td>Expected results against fixtures</td><td>Automated HTTP and OIDC tests</td><td>Pass</td></tr>
+      <tr><th>Live USER and ADMIN sign-in</th><td>Both configured accounts land in their own workspaces</td><td>Both successful</td><td>User verification, Phase 8</td><td>Pass</td></tr>
+      <tr><th>Live October slip</th><td>Correct employee and ₹50,000</td><td>Downloaded and checked</td><td>User verification, Phase 8</td><td>Pass</td></tr>
+      <tr><th>Latest live UI and November PDF</th><td>Repeat the full flow against the configured live application</td><td>Isolated evidence available</td><td>Live manual recheck</td><td>Pending</td></tr>
+      <tr><th>Unregistered Google account and idle expiry</th><td>Application rejects the account. A 30-minute idle session expires.</td><td>Automated cases passed</td><td>Live manual recheck</td><td>Pending</td></tr>
+    </tbody>
+  </table>
+  <p class="source">Evidence records: <code>PROGRESS.md</code> Phases 8, 12 and 13, <code>docs/final-audit.md</code>, and the figures in this report.</p>
+</section>

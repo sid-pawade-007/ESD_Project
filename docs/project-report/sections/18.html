@@ -1,0 +1,20 @@
+<section class="page" id="api-admin">
+  <p class="eyebrow">07 · REST API contracts continued</p>
+  <h1>Administrator endpoints</h1>
+  <p class="lead">The security filter chain permits administrator reads for ADMIN. The controller validates target employee identifiers before passing them to the salary service.</p>
+  <table class="compact">
+    <caption><strong>Table 4.</strong> Directory and targeted salary endpoints. All require ADMIN.</caption>
+    <thead><tr><th scope="col">Request and purpose</th><th scope="col">Parameters</th><th scope="col">Response and status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>GET /api/admin/<wbr>departments</code><br>Department options</th><td>None.</td><td><strong>200</strong> JSON array with <code>departmentId</code> and <code>name</code>.</td></tr>
+      <tr><th scope="row"><code>GET /api/admin/<wbr>employees</code><br>Filter the directory</th><td>Optional query <code>q</code> and <code>departmentId</code>. A supplied department ID is positive.</td><td><strong>200</strong> JSON <code>EmployeeProfile</code> array, including <code>[]</code> when no records match. <strong>400</strong> for invalid query values.</td></tr>
+      <tr><th scope="row"><code>GET /api/admin/<wbr>employees/<wbr>{employeeId}</code><br>Open a profile</th><td>Path <code>employeeId</code>.</td><td><strong>200</strong> JSON <code>EmployeeProfile</code>. <strong>400</strong> for a malformed ID, <strong>404</strong> for an unknown employee.</td></tr>
+      <tr><th scope="row"><code>GET /api/admin/<wbr>employees/<wbr>{employeeId}/<wbr>salary/history</code><br>Read target history</th><td>Path <code>employeeId</code>. Optional <code>year</code>, <code>month</code> and <code>sort</code>.</td><td><strong>200</strong> JSON <code>SalaryPayment</code> array, including <code>[]</code> for a valid empty result. <strong>400</strong> for malformed inputs, <strong>404</strong> for an unknown employee.</td></tr>
+      <tr><th scope="row"><code>GET /api/admin/<wbr>employees/<wbr>{employeeId}/<wbr>salary/slip</code><br>Download target slip</th><td>Path <code>employeeId</code>. Required integer <code>year</code> and <code>month</code>.</td><td><strong>200</strong> PDF attachment. <strong>400</strong> for malformed inputs, <strong>404</strong> for an unknown employee or an unavailable slip.</td></tr>
+    </tbody>
+  </table>
+  <p class="compact">These requests have no body. A missing or expired session returns <code>401</code>. A signed-in USER receives <code>403</code> on the ADMIN routes. Employee IDs accept 1–20 ASCII letters, digits, underscores or hyphens. Search <code>q</code> is limited to 254 characters and matches name, ID or email as a case-insensitive literal substring.</p>
+  <h2>Shared output contracts</h2>
+  <p class="compact"><code>SalaryPayment</code> has <code>id</code>, <code>paymentDate</code>, <code>amount</code> and <code>description</code>. Both role-specific slip endpoints use <code>application/pdf</code> and <code>Content-Disposition: attachment</code> on success. The JSON <code>ApiError</code> response has <code>timestamp</code>, <code>status</code>, <code>error</code>, <code>message</code> and <code>path</code>. The evidence pages show the HTTP response captured from the isolated application.</p>
+  <div class="note compact"><strong>Source of truth.</strong> <code>AuthController</code>, <code>EmployeeController</code>, <code>AdminController</code> and <code>SalarySlipController</code> define these routes. <code>SecurityConfig</code> handles logout. The supporting API guide includes the OAuth redirect and backend-only behavior.</div>
+</section>

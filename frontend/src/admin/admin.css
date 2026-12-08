@@ -1,0 +1,35 @@
+.admin-overview, .admin-record-overview { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.admin-overview-feature { display: grid; gap: .65rem; justify-items: start; }
+.admin-overview-feature p { color: var(--muted); }
+.admin-feature-icon { background: var(--accent-tint); color: var(--accent-dark); border-radius: 8px; padding: .45rem; }
+.admin-stat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.admin-stat-list > div { padding: .8rem; border-radius: 8px; background: #f0f5f8; overflow-wrap: anywhere; }
+.admin-stat-list dt { color: var(--muted); font-size: .85rem; }
+.admin-stat-list dd { font-size: 1.8rem; font-weight: 720; }
+.admin-back-link, .admin-record-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; }
+.admin-back-link { align-self: start; font-size: .875rem; }
+.admin-profile-content, .admin-table-employee { display: flex; gap: .75rem; min-width: 0; }
+.admin-profile-content { align-items: start; }
+.admin-profile-content .profile-details { flex: 1; }
+.admin-directory-filters {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: .75rem; align-items: end; margin-bottom: 1rem;
+}
+.admin-search-input { position: relative; }
+.admin-search-input .icon { position: absolute; inset: .7rem auto auto .55rem; pointer-events: none; }
+.admin-search-input input { padding-left: 2rem; }
+.admin-filter-actions { display: flex; gap: .5rem; }
+.admin-result-count { margin-bottom: .55rem; font-size: .875rem; color: var(--muted); }
+.admin-directory-table { min-width: 30rem; }
+.admin-table-employee { align-items: center; }
+.admin-employee-meta { display: block; margin-top: .16rem; color: var(--muted); font-size: .8rem; }
+
+@media (max-width: 900px) {
+  .admin-record-overview, .admin-overview { grid-template-columns: minmax(0, 1fr); }
+  .admin-directory-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .admin-directory-filters { grid-template-columns: minmax(0, 1fr); }
+  .admin-profile-content { flex-direction: column; }
+  .admin-profile-content .profile-details { width: 100%; }
+}

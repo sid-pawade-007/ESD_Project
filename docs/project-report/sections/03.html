@@ -1,0 +1,19 @@
+<section class="page" id="introduction">
+  <p class="eyebrow">01 · Introduction and problem statement</p>
+  <h1>Employee access to salary records</h1>
+  <p class="lead">An employee can review what was paid, when it was paid, and how the payments add up for a selected period.</p>
+  <h2>Academic ERP and Human Resources</h2>
+  <p>An Academic ERP system brings institutional operations such as courses, administration and employment into a shared system. Its Human Resources module maintains employee and department information and supports employment-related workflows. Salary records in this project serve a specific purpose within that module. They let a verified employee inspect the institution's recorded payments and retain a monthly statement.</p>
+  <p>Transparency matters when several disbursements fall in one month. A total alone cannot explain a supplementary payment. The history preserves each payment's date, identifier, description and amount. The monthly slip reproduces the matching records with an exact total, so the employee can reconcile the statement with the history.</p>
+  <h2>Official problem statement</h2>
+  <blockquote>Ask the employee to login and then display the salary, the history of salary disbursements, also allow them to download the salary slip of a particular month.</blockquote>
+  <p class="source">Academic ERP Project Usecases, page 3, §4.3. The allocation sheet assigns use case 4.3 to MT2026097.</p>
+  <h2>Project objectives and scope</h2>
+  <ul>
+    <li>Authenticate with Google and match the verified identity to a registered employee.</li>
+    <li>Show the signed-in employee's profile, monthly and calendar-year totals, and ordered disbursements with period filters.</li>
+    <li>Provide a printable slip for a month with recorded payments and handle missing or invalid requests clearly.</li>
+    <li>Demonstrate the course's two-role requirement through a read-only administrator directory and permission-controlled employee reads.</li>
+  </ul>
+  <p>Employee maintenance, payment creation, contractual salary and deduction calculations belong to other HR workflows. Student, course and placement features do not supply inputs to this employee salary-history read. The implementation stays within the three relevant tables and the role support required for the demonstration.</p>
+</section>

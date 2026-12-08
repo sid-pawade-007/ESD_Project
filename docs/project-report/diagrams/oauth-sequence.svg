@@ -1,0 +1,48 @@
+<svg id="oauth-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 428" role="img" aria-labelledby="oauth-diagram-title oauth-diagram-desc">
+  <title id="oauth-diagram-title">Google OAuth authorization-code sequence</title>
+  <desc id="oauth-diagram-desc">The browser sends the initiation request through Vite. Spring Security redirects the browser to Google and processes the browser callback. The backend exchanges the code, validates the ID token and checks the employee register. A matched employee receives a role and session.</desc>
+  <defs>
+    <marker id="oauth-diagram-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#365b69" stroke-width="1.5"/></marker>
+  </defs>
+  <style>
+    #oauth-diagram .actor {fill:#edf5f7;stroke:#9eb7c4}
+    #oauth-diagram .subject {font:600 15px 'IBM Plex Sans',sans-serif;fill:#17364a;text-anchor:middle}
+    #oauth-diagram .label {font:14px 'IBM Plex Sans',sans-serif;fill:#294557;text-anchor:middle}
+    #oauth-diagram .note {fill:#edf6f2;stroke:#a1c3ba}
+    #oauth-diagram .lifeline {stroke:#9ab0be;stroke-width:1;stroke-dasharray:5 4}
+    #oauth-diagram .msg {fill:none;stroke:#365b69;stroke-width:1.65;marker-end:url(#oauth-diagram-arrow)}
+    #oauth-diagram .reply {stroke-dasharray:5 4}
+  </style>
+  <rect class="actor" x="17" y="8" width="150" height="33" rx="4"/><text class="subject" x="92" y="29">Browser</text>
+  <rect class="actor" x="188" y="8" width="172" height="33" rx="4"/><text class="subject" x="274" y="29">Spring Security via Vite</text>
+  <rect class="actor" x="426" y="8" width="130" height="33" rx="4"/><text class="subject" x="491" y="29">Google</text>
+  <rect class="actor" x="570" y="8" width="135" height="33" rx="4"/><text class="subject" x="637.5" y="29">MySQL</text>
+  <path class="lifeline" d="M92 42V418 M274 42V418 M491 42V418 M637 42V418"/>
+
+  <text class="label" x="183" y="60">1–2 · Click Google sign-in</text>
+  <path class="msg" d="M92 66H272"/>
+  <text class="label" x="183" y="85">3 · Redirect to Google</text>
+  <path class="msg reply" d="M274 91H94"/>
+  <text class="label" x="282" y="110">4 · Choose account and authenticate</text>
+  <path class="msg" d="M92 116H489"/>
+  <text class="label" x="283" y="135">5a · Redirect to registered callback with code and state</text>
+  <path class="msg reply" d="M491 141H94"/>
+  <text class="label" x="183" y="160">5b · Forward callback</text>
+  <path class="msg" d="M92 166H272"/>
+  <text class="label" x="382" y="185">6 · Exchange code for tokens</text>
+  <path class="msg" d="M274 191H489"/>
+  <text class="label" x="382" y="211">ID token returned to backend</text>
+  <path class="msg reply" d="M491 216H276"/>
+
+  <rect class="note" x="152" y="227" width="244" height="30" rx="4"/><text class="label" x="274" y="246">7 · Validate token and verified email</text>
+  <text class="label" x="456" y="275">8 · Match employee by registered email</text>
+  <path class="msg" d="M274 281H635"/>
+  <text class="label" x="456" y="301">Employee record or no match</text>
+  <path class="msg reply" d="M637 307H276"/>
+
+  <rect class="note" x="137" y="319" width="274" height="45" rx="4"/>
+  <text class="label" x="274" y="337">9 · Assign ADMIN or USER</text>
+  <text class="label" x="274" y="354">10 · Establish session and rotate ID</text>
+  <text class="label" x="183" y="385">11 · Redirect by assigned role</text>
+  <path class="msg reply" d="M274 392H94"/>
+</svg>

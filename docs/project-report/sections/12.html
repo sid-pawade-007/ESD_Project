@@ -1,0 +1,20 @@
+<section class="page" id="database">
+  <p class="eyebrow">05 · Database design</p>
+  <h1>Three related tables</h1>
+  <figure style="max-width:148mm;margin-inline:auto">
+    <!-- diagram:conceptual.svg -->
+    <figcaption><strong>Figure 16.</strong> Conceptual class diagram derived from the supplied Academic ERP UML. Every employee has one department and every disbursement has one employee. The parent may have zero or many children.</figcaption>
+  </figure>
+  <table class="compact">
+    <colgroup><col style="width:25%"><col style="width:50%"><col style="width:25%"></colgroup>
+    <caption><strong>Table 2.</strong> Relational keys, representative attributes and JPA mappings.</caption>
+    <thead><tr><th scope="col">MySQL table</th><th scope="col">Role and fields</th><th scope="col">JPA entity</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>Departments</code></th><td>Department reference. <code>department_id</code> INT PK, name and capacity.</td><td><code>Department</code></td></tr>
+      <tr><th scope="row"><code>Employees</code></th><td>Employee identity and profile. <code>employee_id</code> VARCHAR(20) PK, unique <code>email</code>, <code>department</code> FK to Departments.</td><td><code>Employee</code><br>Lazy department</td></tr>
+      <tr><th scope="row"><code>Employee_Salary</code></th><td>One payment per row. <code>id</code> BIGINT PK, <code>employee_id</code> FK to Employees, date and amount.</td><td><code>SalaryDisbursement</code><br>Lazy employee</td></tr>
+    </tbody>
+  </table>
+  <p class="compact">Normalized tables store department, employee and payment facts at their own levels. Required FKs preserve both relationships. Email is required and unique regardless of case. Amounts must be positive. The history index covers employee, date and row ID. <code>LocalDate</code> maps to <code>DATE</code> and <code>BigDecimal</code> to exact <code>DECIMAL(12,2)</code>.</p>
+  <p class="compact">Google identity matches the employee email. Roles and sessions stay on the server, so the database needs no authentication table. The runtime account has SELECT on the three tables. Appendix A reproduces <code>MT2026097_Database_Design.pdf</code> with all mappings and SQL.</p>
+</section>

@@ -1,0 +1,28 @@
+<svg id="abstraction-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 279" role="img" aria-labelledby="abstraction-diagram-title abstraction-diagram-desc">
+  <title id="abstraction-diagram-title">Salary history request and response boundaries</title>
+  <desc id="abstraction-diagram-desc">SalaryHistorySection calls the Axios API client and the Vite proxy forwards the HTTP request through the filter chain. EmployeeController selects the session employee ID. SalaryReadService validates the period, queries through the repository, and maps the result to the SalaryPayment DTO. JSON goes back to the browser.</desc>
+  <defs><marker id="abstraction-diagram-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#36636d" stroke-width="1.5"/></marker></defs>
+  <style>
+    #abstraction-diagram .layer {fill:#f2f7f9;stroke:#a5bac7}
+    #abstraction-diagram .contract {fill:#eaf5f2;stroke:#82ada3}
+    #abstraction-diagram .title {font:600 17px 'IBM Plex Sans',sans-serif;fill:#17364a}
+    #abstraction-diagram .body {font:15px 'IBM Plex Sans',sans-serif;fill:#355366}
+    #abstraction-diagram .edge {fill:none;stroke:#36636d;stroke-width:1.7;marker-end:url(#abstraction-diagram-arrow)}
+    #abstraction-diagram .return {stroke-dasharray:5 4}
+  </style>
+  <rect class="layer" x="17" y="8" width="579" height="49" rx="5"/>
+  <text class="title" x="32" y="29">React and Axios</text>
+  <text class="body" x="32" y="47">SalaryHistorySection → api.employeeHistory → Vite proxy</text>
+  <rect class="contract" x="17" y="74" width="579" height="49" rx="5"/>
+  <text class="title" x="32" y="95">Spring Security and controller</text>
+  <text class="body" x="32" y="113">EmployeeController.history takes employee ID from the session principal</text>
+  <rect class="layer" x="17" y="140" width="579" height="49" rx="5"/>
+  <text class="title" x="32" y="161">Salary read service</text>
+  <text class="body" x="32" y="179">SalaryReadService.getHistory validates the period and maps payments to DTOs</text>
+  <rect class="layer" x="17" y="206" width="579" height="49" rx="5"/>
+  <text class="title" x="32" y="227">Repository, Hibernate and MySQL</text>
+  <text class="body" x="32" y="245">SalaryDisbursementRepository reads employee-scoped rows by date and ID</text>
+  <path class="edge" d="M304 58V72 M304 124V138 M304 190V204"/>
+  <path class="edge return" d="M596 229H650V34H598"/>
+  <text class="body" x="669" y="184" transform="rotate(-90 669 184)">SalaryPayment JSON</text>
+</svg>
